@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How I see Asta and Ai2</title>
-<meta name="description" content="A one-page map of Ai2, Asta, Semantic Scholar and AstaBench, and where the Senior PM, Asta role fits. By Chandler Collins.">
+<meta name="description" content="A one-page map of Ai2, Asta, Semantic Scholar and AstaBench, and where the Senior Product Manager, Asta role fits. By Chandler Collins.">
 <meta property="og:title" content="How I see Asta and Ai2">
-<meta property="og:description" content="A one-page map of Ai2, Asta, Semantic Scholar and AstaBench, and where the Senior PM, Asta role fits.">
+<meta property="og:description" content="A one-page map of Ai2, Asta, Semantic Scholar and AstaBench, and where the Senior Product Manager, Asta role fits.">
 <meta property="og:type" content="website">
 <style>
   :root {
@@ -21,21 +21,20 @@
   .bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 22px; }
   .key { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; }
   .swatch { width: 18px; height: 18px; border-radius: 4px; background: var(--own); border: 1px solid #e0b800; }
-  button.toggle { font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+  button.toggle { font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
   button.toggle[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
-  .draft { font-size: 13px; color: var(--muted); margin-left: auto; }
+  .byline { font-size: 13px; color: var(--muted); margin-left: auto; }
 
   .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; align-items: stretch; }
   .col { position: relative; padding: 0 22px; }
   .col + .col { border-left: 1px dashed var(--line); }
   .col h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); margin: 0 0 10px; }
   .col h2 .arrow { color: #b0b0b5; margin-left: 6px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; cursor: pointer; transition: box-shadow .15s, opacity .2s, transform .15s; text-align: left; width: 100%; font: inherit; color: inherit; display: block; }
+  .card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; cursor: pointer; transition: box-shadow .15s, opacity .2s, transform .15s; text-align: left; width: 100%; font: inherit; color: inherit; display: block; }
   .card:hover { box-shadow: 0 3px 12px rgba(0,0,0,.07); transform: translateY(-1px); }
   .card b { display: block; font-size: 15px; margin-bottom: 3px; }
   .card span { font-size: 13.5px; color: #444; line-height: 1.4; }
   .card.own { background: var(--own-soft); border-color: #e9c44a; }
-  .card { position: relative; }
   .card.own b { padding-right: 68px; }
   .card.own::after { content: "This role"; position: absolute; top: 10px; right: 10px; font-size: 11px; font-weight: 700; background: var(--own); padding: 2px 7px; border-radius: 999px; }
   .card.q { background: transparent; border-style: dashed; }
@@ -43,83 +42,70 @@
   .card.open .more { display: block; }
   body.focus .card:not(.own) { opacity: .28; }
 
-  .loop { margin: 18px 0 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 16px 18px; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
+  .loop { margin: 18px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 16px 18px; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
   .loop strong { margin-right: 4px; }
   .step { padding: 6px 12px; border-radius: 999px; background: var(--own-soft); border: 1px solid #e9c44a; font-size: 14px; }
   .loop .to { color: #999; }
-
-  h3 { font-size: 20px; margin: 0 0 4px; }
-  .qnote { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
-  .qs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .qbox { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
-  .qbox p { margin: 0 0 8px; font-weight: 600; font-size: 15px; }
-  .qbox .guess { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
-  .qbox textarea { width: 100%; min-height: 64px; font: inherit; font-size: 14px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; resize: vertical; }
   footer { margin-top: 32px; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
   footer a { color: var(--muted); }
-  @media (max-width: 900px) { .flow, .qs { grid-template-columns: 1fr; } .col + .col { border-left: 0; border-top: 1px dashed var(--line); padding-top: 16px; } }
+
+
+  @media (max-width: 900px) { .flow { grid-template-columns: 1fr; } .col + .col { border-left: 0; border-top: 1px dashed var(--line); padding-top: 16px; } .byline { margin-left: 0; width: 100%; } }
+  @media (max-width: 600px) { main { padding: 24px 16px 40px; } h1 { font-size: 28px; } }
 </style>
 </head>
 <body>
 <main>
   <h1>How I see Asta and Ai2</h1>
-  <p class="lede">Funders back Ai2's open research. Asta turns the Semantic Scholar corpus and an agent framework into tools researchers use, and AstaBench measures how well they work. The PM's job is the loop between what researchers need and what engineering builds. Click any card for more detail.</p>
+  <p class="lede">A map of Ai2's Asta platform as I understand it: funding sources, the platform and data underneath, the tools researchers use, and who uses them. Highlighted cards are the areas the Senior Product Manager, Asta role would own. Select a card for more detail.</p>
 
   <div class="bar">
-    <span class="key"><span class="swatch"></span>What this role would own</span>
+    <span class="key"><span class="swatch"></span>Areas this role would own</span>
     <button class="toggle" id="focus" aria-pressed="false">Show only this role</button>
-    <span class="draft">First pass, built with Claude. Tell me what I got wrong.</span>
+    <span class="byline">Chandler Collins · December 2026</span>
   </div>
 
   <section class="flow">
     <div class="col">
-      <h2>Who pays <span class="arrow">→</span></h2>
-      <button class="card"><b>Fund for Science &amp; Technology</b><span>$3.1B Allen foundation; Ai2's main backer</span><div class="more">Moving from one annual budget to proposal-based funding, with future support expected to favor applied AI. Asta is applied AI, which should help.</div></button>
-      <button class="card"><b>NSF + NVIDIA</b><span>$152M for open models for science</span><div class="more">The OMAI compute cluster came online in May 2026 as the first milestone.</div></button>
+      <h2>Funding sources <span class="arrow">→</span></h2>
+      <button class="card"><b>Fund for Science &amp; Technology</b><span>$3.1B Allen foundation; Ai2's primary funder</span><div class="more">Shifting from an annual budget to proposal-based funding. Future support is expected to favor applied AI, a category that includes Asta.</div></button>
+      <button class="card"><b>NSF + NVIDIA</b><span>$152M for open models for science</span><div class="more">The OMAI compute cluster, the first milestone, came online in May 2026.</div></button>
       <button class="card"><b>Google.org</b><span>Climate models (NeuralGCM+)</span><div class="more">Funding plus technical support from Google Research.</div></button>
-      <button class="card q"><b>Revenue?</b><span>APIs, partners, local deployments</span><div class="more">Open question: is earning revenue a goal at all, or is openness the point?</div></button>
+      <button class="card q"><b>Earned revenue</b><span>APIs, partners, local deployments</span><div class="more">Unclear whether revenue is a goal for Asta or the Semantic Scholar API.</div></button>
     </div>
 
     <div class="col">
-      <h2>What Asta is built on <span class="arrow">→</span></h2>
-      <button class="card own"><b>Semantic Scholar</b><span>200M+ papers · public API</span><div class="more">The data platform and knowledge graph behind Asta. Ai2 says the API serves about 1.5B queries a year. The role owns reliability, the rebuild roadmap, and privacy rights (access, right to be forgotten).</div></button>
-      <button class="card own"><b>Agent framework + Resources</b><span>Scientific Corpus Tool (MCP)</span><div class="more">The toolkit researchers and engineers build agents on, inside Ai2 and outside. The role turns researcher workflows into specs for the Agentic Frameworks team.</div></button>
-      <button class="card own"><b>AstaBench</b><span>2,400+ problems · public leaderboard</span><div class="more">Benchmarks for scientific agents. The role sets which evaluations Ai2 standardizes on internally, with partners, and for the community.</div></button>
+      <h2>Platform and data <span class="arrow">→</span></h2>
+      <button class="card own"><b>Semantic Scholar</b><span>200M+ papers · public API</span><div class="more">Knowledge graph and data platform behind Asta. The public API serves roughly 1.5B queries a year. Role scope: reliability, the platform rebuild roadmap, and data subject rights (access and deletion).</div></button>
+      <button class="card own"><b>Agent framework + Resources</b><span>Scientific Corpus Tool (MCP)</span><div class="more">Toolkit for building research agents, used by Ai2 teams and external developers. Role scope: turning researcher workflows into requirements for the Agentic Frameworks and Data team.</div></button>
+      <button class="card own"><b>AstaBench</b><span>2,400+ problems · public leaderboard</span><div class="more">Benchmark suite for scientific agents. Role scope: which evaluations Ai2 standardizes on internally, with partners, and with the research community.</div></button>
       <button class="card"><b>Open models</b><span>Olmo · AstaBrief 8B</span><div class="more">AstaBrief 8B powers the Fast report mode and was open-sourced with its training data.</div></button>
     </div>
 
     <div class="col">
-      <h2>What researchers use <span class="arrow">→</span></h2>
-      <button class="card"><b>Find papers</b><span>Deep search checks its own results</span><div class="more">Interprets the query, judges whether results answer it, and keeps searching if not.</div></button>
-      <button class="card"><b>Generate a report</b><span>Fast (AstaBrief) · Thinking (Claude)</span><div class="more">Two modes on one pipeline: an open model for speed, a frontier model for depth. Same model-agnostic idea as the Analysis Platform I build on Omnigent.</div></button>
-      <button class="card"><b>Analyze data</b><span>DataVoyager</span><div class="more">Agent for data-driven discovery. AutoDiscovery hands hypotheses straight to it in one click.</div></button>
-      <button class="card"><b>AstaLabs</b><span>AutoDiscovery · Theorizer</span><div class="more">AutoDiscovery starts from a dataset, makes its own hypotheses and ranks them by how much they challenge assumptions. With Providence Swedish it surfaced a stronger immune signal in lobular breast cancer.</div></button>
+      <h2>Researcher tools <span class="arrow">→</span></h2>
+      <button class="card"><b>Find papers</b><span>Deep search with result checking</span><div class="more">Interprets the query, assesses whether results answer it, and continues searching if they don't.</div></button>
+      <button class="card"><b>Generate a report</b><span>Fast (AstaBrief) · Thinking (Claude)</span><div class="more">Two modes on one pipeline: an open model for speed and a frontier model for depth.</div></button>
+      <button class="card"><b>Analyze data</b><span>DataVoyager</span><div class="more">Agent for data-driven discovery. AutoDiscovery can pass hypotheses directly to it.</div></button>
+      <button class="card"><b>AstaLabs</b><span>AutoDiscovery · Theorizer</span><div class="more">AutoDiscovery starts from a dataset, generates hypotheses, and ranks them by how much they challenge existing assumptions. With Providence Swedish, it surfaced a stronger immune signal in lobular breast cancer.</div></button>
     </div>
 
     <div class="col">
-      <h2>Who uses it</h2>
-      <button class="card own"><b>Ai2's own researchers</b><span>Adoption inside the house</span><div class="more">"Our internal science runs on the platform we ship to the world." The role owns getting there.</div></button>
+      <h2>Users</h2>
+      <button class="card own"><b>Ai2's own researchers</b><span>Internal adoption</span><div class="more">Goal from the role description: Ai2's internal science runs on the same platform it ships externally. Role scope: driving that adoption.</div></button>
       <button class="card"><b>Researchers</b><span>194 institutions at launch</span><div class="more">Including the University of Chicago and the University of Washington.</div></button>
-      <button class="card"><b>Agent builders</b><span>UK AISI, Elicit, SciSpace use AstaBench</span><div class="more">External teams adopting AstaBench to evaluate their own agents.</div></button>
-      <button class="card"><b>Partners</b><span>Providence Swedish runs it locally</span><div class="more">AutoDiscovery deployed on Providence's own patient data, so clinical data stays secure. A pattern I know from regulated banking data.</div></button>
+      <button class="card"><b>Agent builders</b><span>UK AISI, Elicit, SciSpace use AstaBench</span><div class="more">External teams using AstaBench to evaluate their own agents.</div></button>
+      <button class="card"><b>Partners</b><span>Providence Swedish runs it locally</span><div class="more">AutoDiscovery runs on Providence's own infrastructure, so patient data stays on-site.</div></button>
     </div>
   </section>
 
   <div class="loop">
-    <strong>The PM loop</strong>
-    <span class="step">Researchers' needs</span><span class="to">→</span>
-    <span class="step">Engineering specs</span><span class="to">→</span>
+    <strong>Feedback loop</strong>
+    <span class="step">Researcher needs</span><span class="to">→</span>
+    <span class="step">Engineering requirements</span><span class="to">→</span>
     <span class="step">Shipped tools</span><span class="to">→</span>
-    <span class="step">Measured on AstaBench + usage</span><span class="to">→</span>
-    <span class="step">Back to researchers</span>
-  </div>
-
-  <h3>Open questions</h3>
-  <p class="qnote">My guesses are in grey. Type over them and your notes stay in this browser.</p>
-  <div class="qs">
-    <div class="qbox"><p>How is Asta funded for 2027 and beyond?</p><div class="guess">My guess: a proposal to the Fund, plus grants and partners</div><textarea data-k="q1" placeholder="Pat's answer…"></textarea></div>
-    <div class="qbox"><p>Where do researchers hit the biggest wall today?</p><div class="guess">My guess: coding and data analysis, where AstaBench shows agents still struggle</div><textarea data-k="q2" placeholder="Pat's answer…"></textarea></div>
-    <div class="qbox"><p>Is revenue a goal for Asta or the Semantic Scholar API?</p><div class="guess">My guess: not now, openness comes first</div><textarea data-k="q3" placeholder="Pat's answer…"></textarea></div>
+    <span class="step">AstaBench results + usage</span><span class="to">→</span>
+    <span class="step">Researcher review</span>
   </div>
 
   <footer>
@@ -127,8 +113,7 @@
     <a href="https://allenai.org/blog/astabench-update-spring-2026">AstaBench update</a> ·
     <a href="https://allenai.org/blog/swedish-autodiscovery-partnership">Providence Swedish partnership</a> ·
     <a href="https://www.geekwire.com/2026/05/15/microsoft-adds-more-former-ai2-researchers-to-its-superintelligence-team/">GeekWire on Ai2 funding</a> ·
-    <a href="https://www.techtarget.com/ai/news/366630001/Ai2s-open-source-agentic-AI-platform-aids-scientific-research">TechTarget on Asta launch</a> ·
-    Chandler Collins, Dec 2026
+    <a href="https://www.techtarget.com/ai/news/366630001/Ai2s-open-source-agentic-AI-platform-aids-scientific-research">TechTarget on Asta launch</a>
   </footer>
 </main>
 <script>
@@ -139,11 +124,6 @@
   f.addEventListener('click', function () {
     var on = document.body.classList.toggle('focus');
     f.setAttribute('aria-pressed', on ? 'true' : 'false');
-  });
-  document.querySelectorAll('textarea[data-k]').forEach(function (t) {
-    var key = 'asta-map-' + t.dataset.k;
-    try { t.value = localStorage.getItem(key) || ''; } catch (e) {}
-    t.addEventListener('input', function () { try { localStorage.setItem(key, t.value); } catch (e) {} });
   });
 </script>
 </body>
