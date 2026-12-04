@@ -44,7 +44,10 @@
 
   .loop { margin: 18px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 16px 18px; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
   .loop strong { margin-right: 4px; }
-  .step { padding: 6px 12px; border-radius: 999px; background: var(--own-soft); border: 1px solid #e9c44a; font-size: 14px; }
+  .step { padding: 6px 12px; border-radius: 10px; background: #fff; border: 1px solid var(--line); font-size: 14px; }
+  .step em { display: block; font-style: normal; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); }
+  .step.prod { background: var(--own-soft); border-color: #e9c44a; }
+  .step.prod em { color: #8a6d00; }
   .loop .to { color: #999; }
   footer { margin-top: 32px; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
   footer a { color: var(--muted); }
@@ -101,11 +104,12 @@
 
   <div class="loop">
     <strong>Feedback loop</strong>
-    <span class="step">Researcher needs</span><span class="to">→</span>
-    <span class="step">Engineering requirements</span><span class="to">→</span>
-    <span class="step">Shipped tools</span><span class="to">→</span>
-    <span class="step">AstaBench results + usage</span><span class="to">→</span>
-    <span class="step">Researcher review</span>
+    <span class="step"><em>Research</em>Workflows + needs</span><span class="to">→</span>
+    <span class="step prod"><em>Product</em>Requirements + priorities</span><span class="to">→</span>
+    <span class="step"><em>Engineering</em>Build + ship</span><span class="to">→</span>
+    <span class="step prod"><em>Product</em>Rollout + adoption</span><span class="to">→</span>
+    <span class="step prod"><em>Product</em>AstaBench results + usage</span><span class="to">→</span>
+    <span class="step"><em>Research</em>Review + new needs</span>
   </div>
 
   <footer>
